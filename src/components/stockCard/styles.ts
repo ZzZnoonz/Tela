@@ -36,6 +36,11 @@ export const style = StyleSheet.create({
     color: themas.Colors.gray,
     fontSize: 11,
   },
+  price: {
+    marginTop: 4,
+    color: themas.Colors.textMuted,
+    fontSize: 13,
+  },
   statusBadge: {
     alignSelf: 'flex-start',
     flexDirection: 'row',
@@ -51,6 +56,9 @@ export const style = StyleSheet.create({
   statusLow: {
     backgroundColor: themas.Colors.warningMuted,
   },
+  statusEmpty: {
+    backgroundColor: themas.Colors.dangerMuted,
+  },
   statusDot: {
     width: 6,
     height: 6,
@@ -63,6 +71,9 @@ export const style = StyleSheet.create({
   dotLow: {
     backgroundColor: themas.Colors.warning,
   },
+  dotEmpty: {
+    backgroundColor: themas.Colors.red,
+  },
   statusText: {
     fontSize: 10,
     fontWeight: '800',
@@ -72,6 +83,9 @@ export const style = StyleSheet.create({
   },
   textLow: {
     color: themas.Colors.warning,
+  },
+  textEmpty: {
+    color: themas.Colors.red,
   },
   quantityBox: {
     alignItems: 'flex-end',

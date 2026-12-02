@@ -12,6 +12,9 @@ export const style = StyleSheet.create({
   },
   content: {
     flexGrow: 1,
+    width: '100%',
+    maxWidth: 600,
+    alignSelf: 'center',
     paddingHorizontal: 20,
     paddingTop: 22,
     paddingBottom: 28,
@@ -30,5 +33,16 @@ export const style = StyleSheet.create({
     fontSize: 12,
     fontWeight: '800',
     letterSpacing: 1.2,
+  },
+  feedback: {
+    marginTop: 16,
+    fontSize: 14,
+    lineHeight: 20,
+  },
+  feedbackSuccess: {
+    color: themas.Colors.success,
+  },
+  feedbackError: {
+    color: themas.Colors.red,
   },
 });

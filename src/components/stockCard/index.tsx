@@ -2,6 +2,7 @@ import { Text, View } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 
 import { themas } from '../../global/themes';
+import { formatarPreco } from '../../global/formatadores';
 import { StockProduct, StockStatus } from '../../models/produto';
 import { style } from './styles';
 
@@ -11,7 +12,12 @@ interface StockCardProps {
 }
 
 export function StockCard({ produto, status }: StockCardProps) {
-  const lowStock = status === 'Estoque Baixo';
+  const coresStatus = {
+    'Em Estoque': [style.statusAvailable, style.dotAvailable, style.textAvailable],
+    'Estoque Baixo': [style.statusLow, style.dotLow, style.textLow],
+    Esgotado: [style.statusEmpty, style.dotEmpty, style.textEmpty],
+  } as const;
+  const [fundo, sinal, texto] = coresStatus[status];
 
   return (
     <View style={style.card}>
@@ -28,27 +34,11 @@ export function StockCard({ produto, status }: StockCardProps) {
           {produto.nome}
         </Text>
         <Text style={style.sku}>{produto.sku}</Text>
+        <Text style={style.price}>{formatarPreco(produto.preco)}</Text>
 
-        <View
-          style={[
-            style.statusBadge,
-            lowStock ? style.statusLow : style.statusAvailable,
-          ]}
-        >
-          <View
-            style={[
-              style.statusDot,
-              lowStock ? style.dotLow : style.dotAvailable,
-            ]}
-          />
-          <Text
-            style={[
-              style.statusText,
-              lowStock ? style.textLow : style.textAvailable,
-            ]}
-          >
-            {status}
-          </Text>
+        <View style={[style.statusBadge, fundo]}>
+          <View style={[style.statusDot, sinal]} />
+          <Text style={[style.statusText, texto]}>{status}</Text>
         </View>
       </View>
 

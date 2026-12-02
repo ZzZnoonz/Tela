@@ -8,13 +8,16 @@ export const style = StyleSheet.create({
     backgroundColor: themas.Colors.bgScreen,
   },
   content: {
+    width: '100%',
+    maxWidth: 600,
+    alignSelf: 'center',
     paddingHorizontal: 20,
     paddingTop: 22,
     paddingBottom: 24,
   },
   summaryRow: {
     flexDirection: 'row',
-    marginBottom: 27,
+    marginBottom: 12,
   },
   summaryCard: {
     flex: 1,
@@ -59,6 +62,26 @@ export const style = StyleSheet.create({
     color: themas.Colors.gray,
     fontSize: 11,
   },
+  valueCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 14,
+    marginBottom: 24,
+    padding: 16,
+    borderWidth: 1,
+    borderColor: themas.Colors.border,
+    borderRadius: 18,
+    backgroundColor: themas.Colors.surface,
+  },
+  valueCopy: {
+    flex: 1,
+  },
+  valueAmount: {
+    marginTop: 4,
+    color: themas.Colors.text,
+    fontSize: 20,
+    fontWeight: '800',
+  },
   listHeader: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -85,5 +108,13 @@ export const style = StyleSheet.create({
     color: themas.Colors.textMuted,
     fontSize: 11,
     fontWeight: '700',
+  },
+  empty: {
+    padding: 20,
+    borderRadius: 18,
+    backgroundColor: themas.Colors.surface,
+    color: themas.Colors.textMuted,
+    fontSize: 14,
+    lineHeight: 20,
   },
 });

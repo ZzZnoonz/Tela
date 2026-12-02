@@ -1,44 +1,58 @@
-export type StockStatus = 'Em Estoque' | 'Estoque Baixo';
+export type StockStatus = 'Em Estoque' | 'Estoque Baixo' | 'Esgotado';
 
 export interface StockProduct {
   id: number;
   nome: string;
-  sku: string;
+  preco: number;
   quantidade: number;
   estoqueMinimo: number;
+  sku: string;
 }
 
-export const motivosSaida = ['Venda', 'Avarias', 'Uso Interno'] as const;
+export interface NewStockProduct {
+  nome: string;
+  preco: number;
+  quantidade: number;
+}
 
-export type MotivoSaida = (typeof motivosSaida)[number];
+export interface InventoryOperationResult {
+  success: boolean;
+  message: string;
+}
+
+export const DEFAULT_MINIMUM_STOCK = 5;
 
 export const produtosEmEstoque: StockProduct[] = [
   {
     id: 1,
     nome: 'Teclado Mecânico',
+    preco: 289.9,
     sku: 'TEC-001',
     quantidade: 18,
-    estoqueMinimo: 8,
+    estoqueMinimo: DEFAULT_MINIMUM_STOCK,
   },
   {
     id: 2,
     nome: 'Mouse sem fio',
-    sku: 'MOU-014',
+    preco: 129.9,
+    sku: 'MOU-002',
     quantidade: 4,
-    estoqueMinimo: 6,
+    estoqueMinimo: DEFAULT_MINIMUM_STOCK,
   },
   {
     id: 3,
     nome: 'Monitor 24 polegadas',
-    sku: 'MON-024',
+    preco: 899.9,
+    sku: 'MON-003',
     quantidade: 11,
-    estoqueMinimo: 5,
+    estoqueMinimo: DEFAULT_MINIMUM_STOCK,
   },
   {
     id: 4,
     nome: 'Cabo HDMI',
-    sku: 'CAB-008',
+    preco: 39.9,
+    sku: 'CAB-004',
     quantidade: 3,
-    estoqueMinimo: 10,
+    estoqueMinimo: DEFAULT_MINIMUM_STOCK,
   },
 ];

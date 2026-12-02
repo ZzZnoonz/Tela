@@ -1,39 +1,80 @@
 import { useState } from 'react';
-import { Alert } from 'react-native';
+import { Keyboard } from 'react-native';
 
-import { MotivoSaida } from '../models/produto';
+import { useInventory } from '../context';
+import type { InventoryOperationResult } from '../models/produto';
+
+function normalizarBusca(texto: string) {
+  return texto.trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+}
 
 export function useSaidaController() {
-  const [nomeProduto, setNomeProduto] = useState('');
+  const { produtos, registrarSaida: retirarProduto } = useInventory();
+  const [busca, atualizarBusca] = useState('');
   const [quantidade, setQuantidade] = useState('');
-  const [motivo, setMotivo] = useState<MotivoSaida | null>(null);
+  const [produtoId, setProdutoId] = useState<number | null>(null);
+  const [seletorAberto, setSeletorAberto] = useState(false);
+  const [feedback, setFeedback] = useState<InventoryOperationResult | null>(null);
+
+  const termo = normalizarBusca(busca);
+  const produtosFiltrados = produtos.filter(
+    (produto) =>
+      normalizarBusca(produto.nome).includes(termo) ||
+      normalizarBusca(produto.sku).includes(termo)
+  );
+  const produtoSelecionado = produtos.find((produto) => produto.id === produtoId);
+
+  function setBusca(valor: string) {
+    atualizarBusca(valor);
+    setProdutoId(null);
+    setQuantidade('');
+    setFeedback(null);
+    setSeletorAberto(true);
+  }
+
+  function selecionarProduto(id: number) {
+    setProdutoId(id);
+    setQuantidade('');
+    setFeedback(null);
+    setSeletorAberto(false);
+  }
 
   function registrarSaida() {
-    const quantidadeNumerica = Number(quantidade);
-
-    if (!nomeProduto.trim() || !quantidade.trim() || !motivo) {
-      Alert.alert('Atenção', 'Preencha todos os campos da saída.');
+    if (!produtoSelecionado) {
+      setFeedback({ success: false, message: 'Selecione o produto da retirada.' });
       return;
     }
 
-    if (!Number.isInteger(quantidadeNumerica) || quantidadeNumerica <= 0) {
-      Alert.alert('Atenção', 'Informe uma quantidade válida.');
+    if (!/^\d+$/.test(quantidade.trim())) {
+      setFeedback({ success: false, message: 'Informe uma quantidade inteira maior que zero.' });
       return;
     }
 
-    Alert.alert('Saída registrada', `${quantidade} item(ns) retirado(s) por ${motivo}.`);
-    setNomeProduto('');
+    const resultado = retirarProduto(produtoSelecionado.id, Number(quantidade));
+    setFeedback(resultado);
+    if (!resultado.success) {
+      return;
+    }
+
+    Keyboard.dismiss();
+    atualizarBusca('');
+    setProdutoId(null);
     setQuantidade('');
-    setMotivo(null);
+    setSeletorAberto(false);
   }
 
   return {
-    nomeProduto,
-    setNomeProduto,
+    busca,
+    setBusca,
     quantidade,
     setQuantidade,
-    motivo,
-    setMotivo,
+    produtos,
+    produtosFiltrados,
+    produtoSelecionado,
+    seletorAberto,
+    setSeletorAberto,
+    feedback,
+    selecionarProduto,
     registrarSaida,
   };
 }

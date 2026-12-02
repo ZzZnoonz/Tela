@@ -1,0 +1,126 @@
+import { StyleSheet } from 'react-native';
+
+import { themas } from '../../global/themes';
+
+export const style = StyleSheet.create({
+  safeArea: {
+    flex: 1,
+    backgroundColor: themas.Colors.bgScreen,
+  },
+  container: {
+    flex: 1,
+  },
+  content: {
+    flexGrow: 1,
+    justifyContent: 'center',
+    paddingHorizontal: 22,
+    paddingTop: 36,
+    paddingBottom: 32,
+  },
+  brand: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 42,
+  },
+  brandIcon: {
+    width: 52,
+    height: 52,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1,
+    borderColor: themas.Colors.border,
+    borderRadius: 17,
+    backgroundColor: themas.Colors.surfaceStrong,
+  },
+  brandName: {
+    marginLeft: 13,
+    color: themas.Colors.text,
+    fontSize: 17,
+    fontWeight: '900',
+    letterSpacing: 1.8,
+  },
+  heading: {
+    marginBottom: 28,
+  },
+  eyebrow: {
+    marginBottom: 9,
+    color: themas.Colors.gray,
+    fontSize: 11,
+    fontWeight: '800',
+    letterSpacing: 1.5,
+  },
+  title: {
+    color: themas.Colors.text,
+    fontSize: 32,
+    fontWeight: '900',
+    letterSpacing: -0.8,
+  },
+  subtitle: {
+    maxWidth: 420,
+    marginTop: 10,
+    color: themas.Colors.textMuted,
+    fontSize: 15,
+    lineHeight: 22,
+  },
+  form: {
+    width: '100%',
+    maxWidth: 520,
+    alignSelf: 'center',
+    padding: 20,
+    borderWidth: 1,
+    borderColor: themas.Colors.border,
+    borderRadius: 24,
+    backgroundColor: themas.Colors.surface,
+  },
+  sectionTitle: {
+    marginBottom: 22,
+    color: themas.Colors.gray,
+    fontSize: 12,
+    fontWeight: '800',
+    letterSpacing: 1.2,
+  },
+  feedback: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    marginTop: -4,
+    marginBottom: 17,
+    padding: 12,
+    borderWidth: 1,
+    borderColor: themas.Colors.red,
+    borderRadius: 12,
+    backgroundColor: '#351B20',
+  },
+  feedbackText: {
+    flex: 1,
+    marginLeft: 9,
+    color: '#FFC4C4',
+    fontSize: 13,
+    lineHeight: 18,
+  },
+  demoCard: {
+    width: '100%',
+    maxWidth: 520,
+    alignSelf: 'center',
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    marginTop: 16,
+    paddingHorizontal: 16,
+    paddingVertical: 14,
+    borderRadius: 16,
+    backgroundColor: themas.Colors.primaryMuted,
+  },
+  demoContent: {
+    marginLeft: 10,
+  },
+  demoTitle: {
+    marginBottom: 4,
+    color: themas.Colors.textMuted,
+    fontSize: 12,
+    fontWeight: '800',
+  },
+  demoText: {
+    color: themas.Colors.gray,
+    fontSize: 12,
+    lineHeight: 17,
+  },
+});

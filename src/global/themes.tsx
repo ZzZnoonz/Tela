@@ -13,6 +13,7 @@ export const themas = {
     text: '#f4f4f5',
     textMuted: '#B7BBC3',
     red: '#FF6B6B',
+    dangerMuted: '#422323',
     success: '#4ADE80',
     successMuted: '#173A28',
     warning: '#F6C453',

@@ -23,6 +23,7 @@ export default function Produto() {
     setQuantidade,
     precoRef,
     quantidadeRef,
+    feedback,
     cadastrarProduto,
   } = useProdutoController();
 
@@ -50,9 +51,11 @@ export default function Produto() {
               label="Nome"
               icon="label-outline"
               placeholder="Nome do produto"
+              accessibilityLabel="Nome do produto"
               value={nome}
               onChangeText={setNome}
               returnKeyType="next"
+              submitBehavior="submit"
               onSubmitEditing={() => precoRef.current?.focus()}
             />
 
@@ -60,19 +63,22 @@ export default function Produto() {
               ref={precoRef}
               label="Preço"
               icon="attach-money"
-              placeholder="R$ 0,00"
+              placeholder="Ex.: 29,90"
+              accessibilityLabel="Preço"
               value={preco}
               onChangeText={setPreco}
               keyboardType="decimal-pad"
               returnKeyType="next"
+              submitBehavior="submit"
               onSubmitEditing={() => quantidadeRef.current?.focus()}
             />
 
             <Input
               ref={quantidadeRef}
-              label="Quantidade de entrada"
+              label="Quantidade inicial"
               icon="inventory-2"
               placeholder="0"
+              accessibilityLabel="Quantidade inicial"
               value={quantidade}
               onChangeText={setQuantidade}
               keyboardType="number-pad"
@@ -85,6 +91,19 @@ export default function Produto() {
               icon="check-circle-outline"
               onPress={cadastrarProduto}
             />
+
+            {feedback && (
+              <Text
+                accessibilityLiveRegion="polite"
+                accessibilityRole={feedback.success ? undefined : 'alert'}
+                style={[
+                  style.feedback,
+                  feedback.success ? style.feedbackSuccess : style.feedbackError,
+                ]}
+              >
+                {feedback.message}
+              </Text>
+            )}
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
